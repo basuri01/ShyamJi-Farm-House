@@ -927,3 +927,214 @@ iframe{
 }
 
 
+
+
+/* ==============================
+   OUR REVIEWS SECTION
+================================ */
+
+.reviews-section {
+    width: 100%;
+    min-height: 340px;
+    padding: 45px 20px 65px;
+    background-color: rgba(234, 227, 227, 0.607);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.reviews-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 230px;
+    margin: auto;
+}
+
+/* Individual review cards */
+
+.review-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 210px;
+    min-height: 175px;
+    padding: 22px 18px;
+    box-sizing: border-box;
+
+    background: #fff;
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition:
+        transform 0.85s cubic-bezier(.22,.61,.36,1),
+        opacity 0.85s ease,
+        box-shadow 0.85s ease;
+
+    will-change: transform, opacity;
+}
+
+/* Left side card */
+
+.review-card[data-slot="0"] {
+    transform: translate(calc(-50% - 460px), -35%);
+    opacity: 0.42;
+    scale: 0.88;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* Middle-left card */
+
+.review-card[data-slot="1"] {
+    transform: translate(calc(-50% - 230px), -50%);
+    opacity: 1;
+    scale: 0.95;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Centre card */
+
+.review-card[data-slot="2"] {
+    transform: translate(-50%, -60%);
+    opacity: 1;
+    scale: 1.05;
+    z-index: 3;
+    box-shadow:
+        0 14px 32px rgba(0,0,0,0.20),
+        0 5px 15px rgba(110,75,120,0.14);
+}
+
+/* Middle-right card */
+
+.review-card[data-slot="3"] {
+    transform: translate(calc(-50% + 230px), -50%);
+    opacity: 1;
+    scale: 0.95;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Right side card */
+
+.review-card[data-slot="4"] {
+    transform: translate(calc(-50% + 460px), -35%);
+    opacity: 0.42;
+    scale: 0.88;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* Review content */
+
+.review-stars {
+    color: #E5A52E;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.review-text {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 15px;
+}
+
+.review-card h4 {
+    color: #333;
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.review-source {
+    color: #777;
+    font-size: 12px;
+}
+
+.review-source i {
+    color: #4285F4;
+    margin-right: 4px;
+}
+
+/* ==============================
+   TABLET VIEW
+================================ */
+
+@media screen and (max-width: 1100px) {
+
+    .reviews-stage {
+        height: 230px;
+    }
+
+    .review-card {
+        width: 250px;
+    }
+
+    .review-card[data-slot="0"],
+    .review-card[data-slot="3"],
+    .review-card[data-slot="4"] {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .review-card[data-slot="1"] {
+        transform: translate(calc(-50% - 135px), -50%);
+        opacity: 1;
+        scale: 0.94;
+    }
+
+    .review-card[data-slot="2"] {
+        transform: translate(calc(-50% + 135px), -55%);
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* ==============================
+   MOBILE VIEW
+================================ */
+
+@media screen and (max-width: 600px) {
+
+    .reviews-section {
+        min-height: 300px;
+        padding: 35px 10px 45px;
+    }
+
+    .reviews-stage {
+        height: 220px;
+    }
+
+    .review-card {
+        width: min(82vw, 310px);
+        min-height: 180px;
+    }
+
+    .review-card[data-slot="0"],
+    .review-card[data-slot="1"],
+    .review-card[data-slot="3"],
+    .review-card[data-slot="4"] {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .review-card[data-slot="2"] {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+        scale: 1;
+        box-shadow:
+            0 12px 30px rgba(0,0,0,0.20),
+            0 4px 12px rgba(110,75,120,0.14);
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .review-card {
+        transition: none;
+    }
+}
